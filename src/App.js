@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+// import Header from "./components/header";
+import './css/main.css'
+import './css/style.css'
+
+import DictionaryHome from './pages/dictionary_home';
+import About from './pages/about';
+import Favorite from './pages/favorite';
+import DepositPage from './pages/deposit_page';
+import Navbar from './components/navbar';
+import { Routes ,Route, BrowserRouter as Router } from 'react-router-dom';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+     
+      <Router>
+         <Navbar />
+        <Routes>
+            <Route index element={<DictionaryHome /> } exact/>
+            <Route path="about" element={<About />}/>
+            <Route  path='deposit' element={<DepositPage />} />
+            <Route  path='favorites' Component={Favorite}/>
+        </Routes>
+      
+      </Router>
+
+    </>
   );
 }
 
 export default App;
+
